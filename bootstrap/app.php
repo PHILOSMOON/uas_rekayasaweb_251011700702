@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(at: '*');
         // alias middleware otorisasi per role: ->middleware('role:admin')
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->appendToGroup('web', SecurityHeaders::class);
