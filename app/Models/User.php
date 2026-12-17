@@ -13,7 +13,7 @@ use Laravel\Sanctum\HasApiTokens;
 
 // Mass assignment dilindungi: HANYA kolom di $fillable yang boleh diisi massal.
 // 'role' sengaja TIDAK ada di $fillable agar pengguna tidak bisa menaikkan role lewat form/registrasi.
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'username', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {

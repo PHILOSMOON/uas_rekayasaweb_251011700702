@@ -21,7 +21,7 @@ class ApiEndpointTest extends TestCase
         $this->getJson('/api/v1/me')->assertStatus(401)->assertJson(['success' => false]);
 
         $login = $this->postJson('/api/v1/login', [
-            'email' => $admin->email,
+            'username' => $admin->username,
             'password' => 'password',
         ]);
 
@@ -29,7 +29,7 @@ class ApiEndpointTest extends TestCase
             ->assertJsonStructure([
                 'success',
                 'message',
-                'data' => ['token', 'token_type', 'user' => ['id', 'name', 'email', 'role']],
+                'data' => ['token', 'token_type', 'user' => ['id', 'name', 'username', 'email', 'role']],
             ]);
 
         $token = $login->json('data.token');
@@ -37,7 +37,7 @@ class ApiEndpointTest extends TestCase
         $this->withHeader('Authorization', 'Bearer '.$token)
             ->getJson('/api/v1/me')
             ->assertStatus(200)
-            ->assertJsonPath('data.email', $admin->email);
+            ->assertJsonPath('data.username', $admin->username);
     }
 
     public function test_crud_produk_api_dan_otorisasi_role_berjalan_sesuai_kode_status(): void

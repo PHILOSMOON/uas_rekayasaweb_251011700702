@@ -27,9 +27,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Pesanan::class, PesananPolicy::class);
         Gate::define('kelola-toko', fn (User $user): bool => $user->isAdmin());
 
-        // Pembatasan percobaan login (anti brute force): 5x/menit per kombinasi email + IP.
+        // Pembatasan percobaan login (anti brute force): 5x/menit per kombinasi username + IP.
         RateLimiter::for('login', function (Request $request) {
-            return Limit::perMinute(5)->by(Str::lower((string) $request->input('email')).'|'.$request->ip());
+            return Limit::perMinute(5)->by(Str::lower((string) ($request->input('username') ?: $request->input('email'))).'|'.$request->ip());
         });
 
         // Pembatasan umum untuk API per token/IP.

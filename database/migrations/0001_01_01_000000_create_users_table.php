@@ -11,6 +11,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('username', 50)->unique();
             $table->string('email')->unique();
             // role pengguna: admin atau pelanggan (di-index karena sering dipakai untuk otorisasi/filter)
             $table->enum('role', ['admin', 'pelanggan'])->default('pelanggan')->index();

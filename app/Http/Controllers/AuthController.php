@@ -20,13 +20,18 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): RedirectResponse
     {
-        $credentials = $request->only('email', 'password');
+        $login = $request->input('username');
+        $field = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
+        $credentials = [
+            $field => $login,
+            'password' => $request->input('password'),
+        ];
 
         // Auth::attempt memakai query berparameter (aman dari SQL injection) dan Hash::check.
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
             return back()
-                ->withInput($request->only('email'))
-                ->withErrors(['email' => 'Email atau password salah.']);
+                ->withInput($request->only('username'))
+                ->withErrors(['username' => 'Username atau password salah.']);
         }
 
         $request->session()->regenerate(); // mencegah session fixation
@@ -43,7 +48,7 @@ class AuthController extends Controller
     {
         $user = DB::transaction(function () use ($request) {
             // role TIDAK diambil dari input; registrasi publik selalu menjadi 'pelanggan'
-            $user = new User($request->only('name', 'email', 'password'));
+            $user = new User($request->only('name', 'username', 'email', 'password'));
             $user->role = User::ROLE_PELANGGAN;
             $user->save();
 

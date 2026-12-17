@@ -46,8 +46,8 @@ Proyek UAS Mata Kuliah Rekayasa Web, Program Studi Sistem Informasi S-1, Univers
 | XSS | Output Blade memakai `{{ }}`. Data API di JS dirender pakai `textContent`, bukan `innerHTML`. | `resources/views/**/*.blade.php`, `resources/views/admin/dashboard.blade.php`, `resources/views/pelanggan/dashboard.blade.php` |
 | SQL Injection | Query memakai Eloquent dan query builder berparameter (`where`, `like`, `whereIn`). | `app/Http/Controllers/HomeController.php`, `app/Models/Produk.php`, `app/Services/CheckoutService.php` |
 | Password Hash | Cast `'password' => 'hashed'` (bcrypt) pada model `User` dan dicek lewat `Auth::attempt()` / `Hash::check()`. | `app/Models/User.php`, `app/Http/Controllers/AuthController.php`, `app/Http/Controllers/Api/V1/AuthApiController.php` |
-| Mass Assignment | `User` hanya membuka `name`, `email`, `password` di `#[Fillable]`; `role` diisi eksplisit di server. | `app/Models/User.php`, `app/Http/Controllers/AuthController.php`, `app/Models/Pesanan.php` |
-| Brute Force | `throttle:login` (5x/menit per email dan IP) di route login web/API, dan `throttle:api` (60x/menit). | `app/Providers/AppServiceProvider.php`, `routes/web.php`, `routes/api.php` |
+| Mass Assignment | `User` hanya membuka `name`, `username`, `email`, `password` di `#[Fillable]`; `role` diisi eksplisit di server. | `app/Models/User.php`, `app/Http/Controllers/AuthController.php`, `app/Models/Pesanan.php` |
+| Brute Force | `throttle:login` (5x/menit per username dan IP) di route login web/API, dan `throttle:api` (60x/menit). | `app/Providers/AppServiceProvider.php`, `routes/web.php`, `routes/api.php` |
 | Security Header | Header `X-Frame-Options`, `X-Content-Type-Options`, dan `Referrer-Policy`. | `app/Http/Middleware/SecurityHeaders.php`, `bootstrap/app.php` |
 
 ## Cara Instalasi Lokal (XAMPP + MySQL/SQLyog)
@@ -90,10 +90,10 @@ Proyek UAS Mata Kuliah Rekayasa Web, Program Studi Sistem Informasi S-1, Univers
 
 ## Akun Uji
 
-| Role | Email | Password | Halaman Awal |
+| Role | Username | Password | Halaman Awal |
 |---|---|---|---|
-| Admin | `admin@tokolokal.test` | `password` | `/admin/dashboard` |
-| Pelanggan | `pelanggan@tokolokal.test` | `password` | `/dashboard` |
+| Admin | `Marchel` | `Ardhiansyah737` | `/admin/dashboard` |
+| Pelanggan | `pelanggan` | `password` | `/dashboard` |
 
 ## Hasil Automated Test
 

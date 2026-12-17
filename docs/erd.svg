@@ -27,16 +27,17 @@
 
   <!-- ===== users ===== -->
   <g>
-    <rect x="40" y="40" width="260" height="160" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+    <rect x="40" y="40" width="260" height="182" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
     <rect x="40" y="40" width="260" height="28" fill="#1d4ed8"/>
     <text x="170" y="60" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">users</text>
     <g font-size="12" fill="#111827">
       <text x="50" y="86">id  (PK)</text>
       <text x="50" y="108">name</text>
-      <text x="50" y="130">email  (UNIQUE)</text>
-      <text x="50" y="152">role  enum(admin, pelanggan) [INDEX]</text>
-      <text x="50" y="174">password  (hash)</text>
-      <text x="50" y="196">timestamps</text>
+      <text x="50" y="130">username  (UNIQUE)</text>
+      <text x="50" y="152">email  (UNIQUE)</text>
+      <text x="50" y="174">role  enum(admin, pelanggan) [INDEX]</text>
+      <text x="50" y="196">password  (hash)</text>
+      <text x="50" y="218">timestamps</text>
     </g>
   </g>
 

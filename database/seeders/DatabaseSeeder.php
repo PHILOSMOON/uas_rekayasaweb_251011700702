@@ -17,12 +17,15 @@ class DatabaseSeeder extends Seeder
     {
         // --- Akun uji (satu per role) ---
         User::factory()->admin()->create([
-            'name' => 'Admin TokoLokal',
+            'name' => 'Marchel Ardhiansyah',
+            'username' => 'Marchel',
             'email' => 'admin@tokolokal.test',
+            'password' => 'Ardhiansyah737',
         ]);
 
         $akunPelanggan = User::factory()->create([
             'name' => 'Pelanggan Uji',
+            'username' => 'pelanggan',
             'email' => 'pelanggan@tokolokal.test',
         ]);
         Pelanggan::factory()->create(['user_id' => $akunPelanggan->id]);

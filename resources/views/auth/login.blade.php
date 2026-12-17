@@ -10,8 +10,8 @@
                 <form method="POST" action="{{ route('login.store') }}">
                     @csrf
                     <div class="mb-3">
-                        <label class="form-label" for="email">Email</label>
-                        <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required autofocus>
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" name="username" value="{{ old('username') }}" class="form-control @error('username') is-invalid @enderror" required autofocus>
                     </div>
                     <div class="mb-3">
                         <label class="form-label" for="password">Password</label>

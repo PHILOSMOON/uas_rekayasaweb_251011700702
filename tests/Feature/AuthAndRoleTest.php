@@ -18,6 +18,7 @@ class AuthAndRoleTest extends TestCase
     {
         $response = $this->post('/register', [
             'name' => 'Budi Santoso',
+            'username' => 'budi_santoso',
             'email' => 'budi@example.com',
             'password' => 'Rahasia123',
             'password_confirmation' => 'Rahasia123',
@@ -27,6 +28,7 @@ class AuthAndRoleTest extends TestCase
         $response->assertRedirect(route('dashboard'));
         $this->assertAuthenticated();
         $this->assertDatabaseHas('users', [
+            'username' => 'budi_santoso',
             'email' => 'budi@example.com',
             'role' => 'pelanggan',
         ]);
@@ -35,15 +37,20 @@ class AuthAndRoleTest extends TestCase
 
     public function test_login_mengarahkan_pengguna_sesuai_role(): void
     {
-        $admin = User::factory()->admin()->create();
-        $pelanggan = User::factory()->create();
+        User::factory()->admin()->create([
+            'username' => 'Marchel',
+            'password' => 'Ardhiansyah737',
+        ]);
+        User::factory()->create([
+            'username' => 'pelanggan',
+        ]);
 
-        $this->post('/login', ['email' => $admin->email, 'password' => 'password'])
+        $this->post('/login', ['username' => 'Marchel', 'password' => 'Ardhiansyah737'])
             ->assertRedirect(route('admin.dashboard'));
 
         $this->post('/logout')->assertRedirect(route('login'));
 
-        $this->post('/login', ['email' => $pelanggan->email, 'password' => 'password'])
+        $this->post('/login', ['username' => 'pelanggan', 'password' => 'password'])
             ->assertRedirect(route('dashboard'));
     }
 
@@ -82,12 +89,12 @@ class AuthAndRoleTest extends TestCase
         $user = User::factory()->create();
 
         for ($i = 0; $i < 5; $i++) {
-            $this->post('/login', ['email' => $user->email, 'password' => 'salah-terus'])
-                ->assertSessionHasErrors('email');
+            $this->post('/login', ['username' => $user->username, 'password' => 'salah-terus'])
+                ->assertSessionHasErrors('username');
         }
 
         // Percobaan ke-6 dalam 1 menit harus diblokir (429 Too Many Requests)
-        $this->post('/login', ['email' => $user->email, 'password' => 'salah-terus'])
+        $this->post('/login', ['username' => $user->username, 'password' => 'salah-terus'])
             ->assertStatus(429);
     }
 
