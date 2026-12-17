@@ -1,0 +1,373 @@
+{
+  "info": {
+    "_postman_id": "251011700702-tokolokal-api-v1",
+    "name": "TokoLokal API v1 (UAS Rekayasa Web - 251011700702)",
+    "description": "Koleksi Postman resmi RESTful API TokoLokal (/api/v1) menggunakan autentikasi Sanctum Bearer Token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Login Admin (Dapatkan Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@tokolokal.test\",\n  \"password\": \"password\",\n  \"device_name\": \"postman\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Login Berhasil",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login API berhasil.\",\n  \"data\": {\n    \"token\": \"1|exampleSanctumBearerToken\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Admin TokoLokal\",\n      \"email\": \"admin@tokolokal.test\",\n      \"role\": \"admin\"\n    }\n  }\n}"
+        },
+        {
+          "name": "401 Unauthorized - Kredensial Salah",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Email atau password salah.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "2. Login Pelanggan (Dapatkan Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"pelanggan@tokolokal.test\",\n  \"password\": \"password\",\n  \"device_name\": \"postman\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/login",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "login"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK - Login Pelanggan Berhasil",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Login API berhasil.\",\n  \"data\": {\n    \"token\": \"2|examplePelangganToken\",\n    \"token_type\": \"Bearer\",\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Pelanggan Uji\",\n      \"email\": \"pelanggan@tokolokal.test\",\n      \"role\": \"pelanggan\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "3. Profil Pengguna Aktif (/me)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/me",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "me"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Profil pengguna berhasil diambil.\",\n  \"data\": {\n    \"id\": 1,\n    \"name\": \"Admin TokoLokal\",\n    \"email\": \"admin@tokolokal.test\",\n    \"role\": \"admin\"\n  }\n}"
+        },
+        {
+          "name": "401 Unauthenticated",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Tidak terautentikasi. Sertakan token Bearer yang valid.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "4. Daftar Produk (Filter & Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk?per_page=5&page=1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"],
+          "query": [
+            { "key": "per_page", "value": "5" },
+            { "key": "page", "value": "1" }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar produk berhasil diambil.\",\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nama\": \"Keripik Singkong Balado\",\n      \"slug\": \"keripik-singkong-balado\",\n      \"deskripsi\": \"Olahan UMKM renyah.\",\n      \"harga\": 15000,\n      \"stok\": 40,\n      \"aktif\": true,\n      \"foto_url\": null,\n      \"kategori\": { \"id\": 1, \"nama\": \"Makanan Ringan\", \"slug\": \"makanan-ringan\", \"deskripsi\": \"...\" }\n    }\n  ],\n  \"meta\": { \"current_page\": 1, \"per_page\": 5, \"total\": 24 }\n}"
+        }
+      ]
+    },
+    {
+      "name": "5. Detail Produk",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Accept", "value": "application/json" }],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail produk berhasil diambil.\",\n  \"data\": {\n    \"id\": 1,\n    \"nama\": \"Keripik Singkong Balado\",\n    \"harga\": 15000,\n    \"stok\": 40,\n    \"aktif\": true\n  }\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "status": "Not Found",
+          "code": 404,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Data atau endpoint tidak ditemukan.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "6. Tambah Produk (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kategori_id\": 1,\n  \"nama\": \"Sambal Roa Khas UMKM\",\n  \"deskripsi\": \"Sambal roa kemasan botol 150g\",\n  \"harga\": 35000,\n  \"stok\": 25,\n  \"aktif\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil ditambahkan.\",\n  \"data\": {\n    \"id\": 25,\n    \"nama\": \"Sambal Roa Khas UMKM\",\n    \"slug\": \"sambal-roa-khas-umkm\",\n    \"harga\": 35000,\n    \"stok\": 25,\n    \"aktif\": true\n  }\n}"
+        },
+        {
+          "name": "403 Forbidden (Jika Role Pelanggan)",
+          "status": "Forbidden",
+          "code": 403,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Anda tidak memiliki hak akses untuk aksi ini.\"\n}"
+        },
+        {
+          "name": "422 Validation Error",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Validasi gagal.\",\n  \"errors\": {\n    \"nama\": [\"Nama produk wajib diisi.\"]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "7. Ubah Produk (Admin)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"kategori_id\": 1,\n  \"nama\": \"Sambal Roa Pedas UMKM\",\n  \"deskripsi\": \"Edisi ekstra pedas\",\n  \"harga\": 38000,\n  \"stok\": 30,\n  \"aktif\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/25",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "25"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil diperbarui.\",\n  \"data\": {\n    \"id\": 25,\n    \"nama\": \"Sambal Roa Pedas UMKM\",\n    \"harga\": 38000,\n    \"stok\": 30\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "8. Hapus Produk (Admin)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/produk/25",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "produk", "25"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Produk berhasil dihapus.\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "9. Checkout Pesanan - Aturan Bisnis (Pelanggan)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"alamat_pengiriman\": \"Jl. Puspitek Raya No. 10, Tangerang Selatan\",\n  \"catatan\": \"Mohon dikemas rapi\",\n  \"items\": [\n    { \"produk_id\": 1, \"jumlah\": 2 }\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/checkout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "checkout"]
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created - Checkout Berhasil",
+          "status": "Created",
+          "code": 201,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Checkout berhasil diproses.\",\n  \"data\": {\n    \"id\": 11,\n    \"kode\": \"INV-20261217-A1B2C3\",\n    \"total\": 30000,\n    \"status\": \"menunggu\",\n    \"items\": [\n      { \"produk_id\": 1, \"jumlah\": 2, \"harga_satuan\": 15000, \"subtotal\": 30000 }\n    ]\n  }\n}"
+        },
+        {
+          "name": "422 Unprocessable - Stok Tidak Cukup",
+          "status": "Unprocessable Content",
+          "code": 422,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Stok \\\"Keripik Singkong Balado\\\" tidak cukup (tersisa 3, diminta 10).\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "10. Daftar Pesanan (Sesuai Role)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pesanan?per_page=5",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pesanan"],
+          "query": [{ "key": "per_page", "value": "5" }]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Daftar pesanan berhasil diambil.\",\n  \"data\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "11. Detail Pesanan (Policy Pemilik/Admin)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/pesanan/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "pesanan", "1"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Detail pesanan berhasil diambil.\",\n  \"data\": {\n    \"id\": 1,\n    \"kode\": \"INV-20261217-XYZ123\",\n    \"total\": 50000,\n    \"status\": \"menunggu\"\n  }\n}"
+        },
+        {
+          "name": "403 Forbidden - Bukan Pemilik Pesanan",
+          "status": "Forbidden",
+          "code": 403,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": false,\n  \"message\": \"Anda tidak memiliki hak akses untuk aksi ini.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "12. Logout API (Cabut Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Accept", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/v1/logout",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "logout"]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "status": "OK",
+          "code": 200,
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Logout API berhasil.\",\n  \"data\": null\n}"
+        }
+      ]
+    }
+  ]
+}

@@ -21,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         // alias middleware otorisasi per role: ->middleware('role:admin')
         $middleware->alias(['role' => EnsureRole::class]);
         $middleware->appendToGroup('web', SecurityHeaders::class);
+        // Mengizinkan dashboard Blade (cookie session) memanggil /api/v1/* melalui fetch()
+        $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
