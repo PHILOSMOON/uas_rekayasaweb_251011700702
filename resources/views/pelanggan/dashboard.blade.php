@@ -2,46 +2,47 @@
 @section('title', 'Dashboard Pelanggan')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
     <div>
-        <h2 class="mb-1">Dashboard Pelanggan</h2>
-        <p class="text-muted mb-0">Selamat datang, {{ auth()->user()->name }}.</p>
+        <div class="tl-kicker-bar" aria-hidden="true"></div>
+        <h1 class="h2 mb-1">Dashboard Pelanggan</h1>
+        <p class="text-muted mb-0">Halo, {{ auth()->user()->name }}. Pantau pesanan dan belanjaan Anda di sini.</p>
     </div>
-    <div class="d-flex gap-2">
-        <button id="btn-refresh-api" type="button" class="btn btn-outline-success">Muat Ulang API</button>
+    <div class="d-flex flex-wrap gap-2">
+        <button id="btn-refresh-api" type="button" class="btn btn-outline-success">Segarkan Riwayat</button>
         <a href="{{ route('pesanan.create') }}" class="btn btn-success">+ Buat Pesanan Baru</a>
     </div>
 </div>
 
 <div class="row g-3 mb-4">
     <div class="col-md-6">
-        <div class="card shadow-sm border-0">
+        <div class="card h-100">
             <div class="card-body">
                 <div class="text-muted small">Total Pesanan Saya</div>
-                <div class="fs-3 fw-bold">{{ $totalPesanan }}</div>
+                <div class="fs-3 fw-bold mt-1">{{ $totalPesanan }}</div>
             </div>
         </div>
     </div>
     <div class="col-md-6">
-        <div class="card shadow-sm border-0">
+        <div class="card h-100" style="border-left: 3px solid var(--tl-brand);">
             <div class="card-body">
                 <div class="text-muted small">Total Belanja Aktif</div>
-                <div class="fs-3 fw-bold text-success">Rp {{ number_format($totalBelanja, 0, ',', '.') }}</div>
+                <div class="fs-3 fw-bold text-success mt-1">Rp {{ number_format($totalBelanja, 0, ',', '.') }}</div>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm mb-4">
-    <div class="card-header bg-white d-flex justify-content-between align-items-center">
-        <span class="fw-semibold">Riwayat Pesanan Saya (Live via <code>/api/v1/pesanan</code>)</span>
-        <span id="api-loading" class="text-muted small d-none">
-            <span class="spinner-border spinner-border-sm me-1" role="status"></span>Memuat data...
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">Riwayat Pesanan Saya</span>
+        <span id="api-loading" class="text-muted small d-none" aria-live="polite">
+            <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>Memuat riwayat...
         </span>
     </div>
-    <div id="api-error" class="alert alert-danger m-3 d-none"></div>
+    <div id="api-error" class="alert alert-danger m-3 d-none" role="alert"></div>
     <div class="table-responsive">
-        <table class="table table-hover mb-0">
+        <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
                 <tr>
                     <th>Kode</th>
@@ -51,7 +52,7 @@
                 </tr>
             </thead>
             <tbody id="api-pesanan-body">
-                <tr><td colspan="4" class="text-center text-muted py-3">Memuat dari API...</td></tr>
+                <tr><td colspan="4" class="text-center text-muted py-3">Memuat riwayat pesanan...</td></tr>
             </tbody>
         </table>
     </div>
@@ -68,6 +69,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const td = document.createElement('td');
         td.textContent = teks;
         return td;
+    }
+
+    function kelasStatus(status) {
+        if (status === 'selesai') return 'tl-status tl-status-success';
+        if (status === 'menunggu') return 'tl-status tl-status-accent';
+        if (status === 'batal') return 'tl-status tl-status-danger';
+        return 'tl-status tl-status-neutral';
     }
 
     async function muatPesanan() {
@@ -102,14 +110,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 tr.appendChild(buatSel('Rp ' + Number(p.total).toLocaleString('id-ID')));
                 const tdStatus = document.createElement('td');
                 const badge = document.createElement('span');
-                badge.className = 'badge bg-secondary';
+                badge.className = kelasStatus(p.status);
                 badge.textContent = p.status;
                 tdStatus.appendChild(badge);
                 tr.appendChild(tdStatus);
                 tbody.appendChild(tr);
             });
         } catch (err) {
-            errBox.textContent = 'Galat API: ' + err.message;
+            errBox.textContent = 'Gagal memuat riwayat pesanan: ' + err.message;
             errBox.classList.remove('d-none');
         } finally {
             loading.classList.add('d-none');

@@ -2,8 +2,9 @@
 @section('title', 'Ubah Kategori')
 
 @section('content')
-<h2 class="mb-3">Ubah Kategori</h2>
-<div class="card shadow-sm">
+<div class="tl-kicker-bar" aria-hidden="true"></div>
+<h1 class="h2 mb-3">Ubah Kategori</h1>
+<div class="card">
     <div class="card-body">
         <form method="POST" action="{{ route('admin.kategori.update', $kategori) }}">
             @csrf

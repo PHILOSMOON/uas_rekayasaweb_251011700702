@@ -2,30 +2,42 @@
 @section('title', 'Detail Pesanan '.$pesanan->kode)
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Pesanan {{ $pesanan->kode }}</h2>
-    <div class="d-flex gap-2">
+@php
+    $statusClass = match ($pesanan->status) {
+        'selesai' => 'tl-status-success',
+        'menunggu' => 'tl-status-accent',
+        'batal' => 'tl-status-danger',
+        default => 'tl-status-neutral',
+    };
+@endphp
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <div class="tl-kicker-bar" aria-hidden="true"></div>
+        <h1 class="h2 mb-0">Pesanan {{ $pesanan->kode }}</h1>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
         @can('cancel', $pesanan)
             <form method="POST" action="{{ route('pesanan.cancel', $pesanan) }}" onsubmit="return confirm('Batalkan pesanan ini? Stok produk akan dikembalikan.')">
                 @csrf
                 @method('PATCH')
-                <button class="btn btn-outline-danger">Batalkan Pesanan</button>
+                <button type="submit" class="btn btn-outline-danger">Batalkan Pesanan</button>
             </form>
         @endcan
         <a href="{{ route('pesanan.index') }}" class="btn btn-outline-secondary">Kembali</a>
     </div>
 </div>
 
-<div class="card shadow-sm mb-3">
+<div class="card mb-3">
     <div class="card-body">
-        <p class="mb-1"><strong>Status:</strong> <span class="badge bg-info text-dark">{{ $pesanan->status }}</span></p>
+        <p class="mb-1"><strong>Status:</strong> <span class="tl-status {{ $statusClass }}">{{ $pesanan->status }}</span></p>
         <p class="mb-1"><strong>Alamat Pengiriman:</strong> {{ $pesanan->alamat_pengiriman }}</p>
         <p class="mb-0"><strong>Catatan:</strong> {{ $pesanan->catatan ?: '-' }}</p>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white fw-semibold">Item Dipesan</div>
+<div class="card">
+    <div class="card-header fw-semibold">Item Dipesan</div>
     <div class="table-responsive">
         <table class="table mb-0">
             <thead class="table-light">

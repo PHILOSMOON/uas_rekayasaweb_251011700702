@@ -2,23 +2,26 @@
 @section('title', 'Detail Kategori')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Detail Kategori: {{ $kategori->nama }}</h2>
-    <div class="d-flex gap-2">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <div class="tl-kicker-bar" aria-hidden="true"></div>
+        <h1 class="h2 mb-0">Detail Kategori: {{ $kategori->nama }}</h1>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('admin.kategori.edit', $kategori) }}" class="btn btn-outline-primary">Ubah</a>
         <a href="{{ route('admin.kategori.index') }}" class="btn btn-outline-secondary">Kembali</a>
     </div>
 </div>
 
-<div class="card shadow-sm mb-4">
+<div class="card mb-4">
     <div class="card-body">
         <p class="mb-1"><strong>Slug:</strong> {{ $kategori->slug }}</p>
         <p class="mb-0"><strong>Deskripsi:</strong> {{ $kategori->deskripsi ?: '-' }}</p>
     </div>
 </div>
 
-<div class="card shadow-sm">
-    <div class="card-header bg-white fw-semibold">Produk dalam Kategori Ini ({{ $kategori->produk->count() }})</div>
+<div class="card">
+    <div class="card-header fw-semibold">Produk dalam Kategori Ini ({{ $kategori->produk->count() }})</div>
     <div class="table-responsive">
         <table class="table mb-0">
             <thead class="table-light">
@@ -31,7 +34,7 @@
             <tbody>
                 @forelse ($kategori->produk as $p)
                     <tr>
-                        <td><a href="{{ route('admin.produk.show', $p) }}">{{ $p->nama }}</a></td>
+                        <td><a href="{{ route('admin.produk.show', $p) }}" class="text-success fw-semibold text-decoration-none">{{ $p->nama }}</a></td>
                         <td>Rp {{ number_format($p->harga, 0, ',', '.') }}</td>
                         <td>{{ $p->stok }}</td>
                     </tr>

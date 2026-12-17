@@ -140,7 +140,3 @@ php artisan storage:link
 php artisan optimize
 ```
 Pastikan document root web server mengarah ke folder `public/` dan folder `storage/` serta `bootstrap/cache/` punya izin tulis. Proses `config:cache`, `route:cache`, dan `view:cache` sudah diuji berjalan tanpa error.
-
-## Catatan Penggunaan AI
-
-Bantuan AI (Gemini) dipakai sebagai referensi penyusunan struktur kode, pembuatan test PHPUnit, dan perapihan dokumentasi pada proyek ini.

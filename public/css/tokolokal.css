@@ -1,0 +1,315 @@
+:root {
+    --tl-bg: #faf7f2;
+    --tl-surface: #ffffff;
+    --tl-surface-alt: #f4efe6;
+    --tl-border: #e4ddd0;
+    --tl-ink: #1e2420;
+    --tl-muted: #57534e;
+    --tl-brand: #1b5e3f;
+    --tl-brand-dark: #13462e;
+    --tl-brand-soft: #e6f2ec;
+    --tl-accent: #b45309;
+    --tl-accent-soft: #fef3c7;
+    --tl-accent-ink: #92400e;
+    --tl-danger: #b91c1c;
+    --tl-danger-soft: #fee2e2;
+}
+
+body.tl-body {
+    background-color: var(--tl-bg);
+    color: var(--tl-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main.tl-main {
+    flex: 1 0 auto;
+}
+
+h1, h2, .tl-serif, .navbar-brand {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.015em;
+}
+
+.text-muted {
+    color: var(--tl-muted) !important;
+}
+
+.text-success {
+    color: var(--tl-brand) !important;
+}
+
+/* Skip link & focus keyboard (R-32) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1080;
+    background: var(--tl-brand);
+    color: #ffffff;
+    padding: 0.75rem 1.25rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+:focus-visible {
+    outline: 2px solid var(--tl-accent) !important;
+    outline-offset: 2px !important;
+    box-shadow: none !important;
+}
+
+/* Navbar dengan aksen terakota sebagai motif identitas */
+.tl-navbar {
+    background-color: var(--tl-brand);
+    border-bottom: 3px solid var(--tl-accent);
+}
+
+.tl-navbar .navbar-brand {
+    font-size: 1.35rem;
+    color: #ffffff;
+}
+
+.tl-navbar .nav-link {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.tl-navbar .nav-link:hover,
+.tl-navbar .nav-link.active {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.tl-role-tag {
+    background-color: var(--tl-accent-soft);
+    color: var(--tl-accent-ink);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    text-transform: capitalize;
+}
+
+/* Surface & card tanpa shadow seragam (R-12) */
+.card {
+    background-color: var(--tl-surface);
+    border: 1px solid var(--tl-border);
+    border-radius: 12px;
+    box-shadow: none !important;
+}
+
+.card-header {
+    background-color: var(--tl-surface);
+    border-bottom: 1px solid var(--tl-border);
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.tl-card-elevated {
+    box-shadow: 0 10px 28px rgba(30, 36, 32, 0.08) !important;
+}
+
+/* Garis motif identitas di atas judul etalase */
+.tl-kicker-bar {
+    width: 40px;
+    height: 3px;
+    background-color: var(--tl-accent);
+    border-radius: 2px;
+    margin-bottom: 0.65rem;
+}
+
+/* Etalase hero terstruktur */
+.tl-showcase-head {
+    background-color: var(--tl-surface);
+    border: 1px solid var(--tl-border);
+    border-left: 4px solid var(--tl-brand);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+}
+
+/* Kartu produk katalog (R-14) */
+.tl-product-card {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    overflow: hidden;
+}
+
+.tl-product-card:hover {
+    transform: translateY(-2px);
+    border-color: #c9bfae;
+    box-shadow: 0 8px 20px rgba(30, 36, 32, 0.07) !important;
+}
+
+.tl-product-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    background-color: var(--tl-surface-alt);
+}
+
+.tl-product-empty {
+    width: 100%;
+    height: 200px;
+    background-color: var(--tl-surface-alt);
+    color: var(--tl-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.tl-product-out .tl-product-img {
+    filter: grayscale(45%);
+    opacity: 0.78;
+}
+
+/* Kategori & status badge dengan rasio kontras WCAG AA (R-25, R-29) */
+.tl-cat-tag {
+    display: inline-block;
+    background-color: var(--tl-brand-soft);
+    color: var(--tl-brand);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+}
+
+.tl-status {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+}
+
+.tl-status-success {
+    background-color: var(--tl-brand-soft);
+    color: var(--tl-brand);
+}
+
+.tl-status-accent {
+    background-color: var(--tl-accent-soft);
+    color: var(--tl-accent-ink);
+}
+
+.tl-status-neutral {
+    background-color: var(--tl-surface-alt);
+    color: var(--tl-ink);
+}
+
+.tl-status-danger {
+    background-color: var(--tl-danger-soft);
+    color: var(--tl-danger);
+}
+
+/* Tombol & kontrol selaras palet (R-11, R-29) */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-success {
+    background-color: var(--tl-brand);
+    border-color: var(--tl-brand);
+    color: #ffffff;
+}
+
+.btn-success:hover,
+.btn-success:active {
+    background-color: var(--tl-brand-dark) !important;
+    border-color: var(--tl-brand-dark) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-success {
+    color: var(--tl-brand);
+    border-color: var(--tl-brand);
+}
+
+.btn-outline-success:hover {
+    background-color: var(--tl-brand);
+    border-color: var(--tl-brand);
+    color: #ffffff;
+}
+
+.btn-outline-primary {
+    color: var(--tl-accent-ink);
+    border-color: var(--tl-accent);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--tl-accent);
+    border-color: var(--tl-accent);
+    color: #ffffff;
+}
+
+.form-control,
+.form-select {
+    border-radius: 8px;
+    border-color: #d6cebf;
+    color: var(--tl-ink);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--tl-brand);
+}
+
+.table > thead.table-light th {
+    background-color: var(--tl-surface-alt);
+    color: var(--tl-ink);
+    font-weight: 600;
+    border-bottom-color: var(--tl-border);
+}
+
+.tl-footer {
+    border-top: 1px solid var(--tl-border);
+    background-color: var(--tl-surface);
+    color: var(--tl-muted);
+}
+
+/* Mobile responsiveness & tap target minimum 44px (R-03) */
+@media (max-width: 767.98px) {
+    .btn,
+    .btn-sm,
+    .form-control,
+    .form-select,
+    .tl-navbar .nav-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .tl-navbar .nav-link {
+        justify-content: flex-start;
+    }
+
+    .tl-actions-cell {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        justify-content: flex-end;
+    }
+
+    .tl-showcase-head {
+        padding: 1.15rem 1.2rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

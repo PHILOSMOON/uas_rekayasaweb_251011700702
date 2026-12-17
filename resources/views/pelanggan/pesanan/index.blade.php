@@ -2,22 +2,26 @@
 @section('title', 'Pesanan Saya')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Pesanan Saya</h2>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+        <div class="tl-kicker-bar" aria-hidden="true"></div>
+        <h1 class="h2 mb-0">Pesanan Saya</h1>
+    </div>
     <a href="{{ route('pesanan.create') }}" class="btn btn-success">+ Buat Pesanan</a>
 </div>
 
-<form method="GET" action="{{ route('pesanan.index') }}" class="row g-2 mb-3">
+<form method="GET" action="{{ route('pesanan.index') }}" class="row g-2 align-items-end mb-3">
     <div class="col-md-5">
-        <input type="text" name="q" value="{{ $q }}" class="form-control" placeholder="Cari kode pesanan...">
+        <label for="cari-pesanan" class="visually-hidden">Cari kode pesanan</label>
+        <input id="cari-pesanan" type="text" name="q" value="{{ $q }}" class="form-control" placeholder="Cari kode pesanan...">
     </div>
     <div class="col-md-3 d-flex gap-2">
-        <button class="btn btn-outline-success">Cari</button>
+        <button type="submit" class="btn btn-outline-success">Cari</button>
         <a href="{{ route('pesanan.index') }}" class="btn btn-outline-secondary">Reset</a>
     </div>
 </form>
 
-<div class="card shadow-sm">
+<div class="card">
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
@@ -32,13 +36,21 @@
             </thead>
             <tbody>
                 @forelse ($pesanan as $p)
+                    @php
+                        $statusClass = match ($p->status) {
+                            'selesai' => 'tl-status-success',
+                            'menunggu' => 'tl-status-accent',
+                            'batal' => 'tl-status-danger',
+                            default => 'tl-status-neutral',
+                        };
+                    @endphp
                     <tr>
                         <td class="fw-semibold">{{ $p->kode }}</td>
                         <td>{{ $p->detail->count() }} produk</td>
                         <td>Rp {{ number_format($p->total, 0, ',', '.') }}</td>
-                        <td><span class="badge bg-secondary">{{ $p->status }}</span></td>
+                        <td><span class="tl-status {{ $statusClass }}">{{ $p->status }}</span></td>
                         <td class="small text-muted">{{ $p->created_at?->format('d/m/Y H:i') }}</td>
-                        <td class="text-end">
+                        <td class="text-end tl-actions-cell">
                             <a href="{{ route('pesanan.show', $p) }}" class="btn btn-sm btn-outline-success">Detail</a>
                         </td>
                     </tr>
