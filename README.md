@@ -137,6 +137,11 @@ Hasil pengujian terbaru: **16 tests passed (103 assertions)** menggunakan SQLite
    - **Penyebab**: Pada mode stateful SPA Sanctum, `currentAccessToken()` mengembalikan `TransientToken` yang tidak memiliki method `delete()`, dan *foreign key* `restrictOnDelete()` melempar `QueryException` jika data masih direferensikan.
    - **Perbaikan**: Menambahkan pengecekan `method_exists($token, 'delete')` pada [`AuthApiController::logout`](app/Http/Controllers/Api/V1/AuthApiController.php) serta validasi relasi `exists()` pada [`KategoriController::destroy`](app/Http/Controllers/Admin/KategoriController.php), [`ProdukController::destroy`](app/Http/Controllers/Admin/ProdukController.php), dan [`ProdukApiController::destroy`](app/Http/Controllers/Api/V1/ProdukApiController.php) agar mengembalikan pesan galat terstruktur (`422` / *flash error*).
 
+4. **Dashboard API `fetch('/api/v1/pesanan')` Mengembalikan `401` pada Port Selain `:8000`**
+   - **Gejala**: Saat dashboard Admin/Pelanggan dibuka pada port kustom (mis. `:8099`) atau host selain `127.0.0.1:8000`, panel pesanan dari API menampilkan pesan `401 Tidak terautentikasi. Sertakan token Bearer yang valid.` walaupun pengguna sudah login.
+   - **Penyebab**: Konfigurasi bawaan `config/sanctum.php` belum mengaktifkan `Sanctum::currentRequestHost()`, sehingga *cookie session* tidak dianggap *stateful* untuk host/port aktif.
+   - **Perbaikan**: Mempublikasikan [`config/sanctum.php`](config/sanctum.php) dan mengaktifkan `Sanctum::currentRequestHost()` di daftar `stateful`, sehingga `fetch('/api/v1/pesanan')` berhasil memuat data dengan status `200`.
+
 ---
 
 ## Konfigurasi & Panduan Deployment Produksi
