@@ -97,7 +97,7 @@ Proyek UAS Mata Kuliah Rekayasa Web, Program Studi Sistem Informasi S-1, Univers
 
 ## Hasil Automated Test
 
-Menjalankan `php artisan test` menghasilkan **16 tests passed (103 assertions)** dengan `RefreshDatabase`:
+Menjalankan `php artisan test` menghasilkan **16 tests passed (104 assertions)** dengan `RefreshDatabase`:
 - `ExampleTest`: akses halaman katalog utama.
 - `AuthAndRoleTest`: proteksi role saat registrasi, redirect login per role, akses terlarang `403`, rate limiting login `429`, dan escaping XSS Blade.
 - `ProdukCrudAndUploadTest`: CRUD produk, upload foto PNG unik, penghapusan foto lama saat update/delete, dan validasi format file bahasa Indonesia.
