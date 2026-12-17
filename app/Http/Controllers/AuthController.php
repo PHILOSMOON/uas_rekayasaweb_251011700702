@@ -71,12 +71,6 @@ class AuthController extends Controller
         return redirect()->route('login')->with('success', 'Anda berhasil logout.');
     }
 
-    /** Arahkan /dashboard ke dashboard sesuai role. */
-    public function home(Request $request): RedirectResponse
-    {
-        return redirect($this->homeFor($request->user()));
-    }
-
     private function homeFor(User $user): string
     {
         return $user->isAdmin() ? route('admin.dashboard') : route('dashboard');

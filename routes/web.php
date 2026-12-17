@@ -20,7 +20,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
-Route::get('/home-dashboard', [AuthController::class, 'home'])->middleware('auth')->name('home.dashboard');
 
 // --- Area Pelanggan (Role: pelanggan) ---
 Route::middleware(['auth', 'role:pelanggan'])->group(function () {
